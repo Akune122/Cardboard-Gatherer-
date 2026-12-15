@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardboard Gatherer</title>
+<meta name="claude:search" content="Landing page en français d'une application mobile qui scanne les cartes à collectionner, suit leur cote et repère les doublons. Trois boosters en 3D tournent et se relaient dans le haut de page, dont la couleur change avec chacun. On y trouve une démo de scan à relancer et une liste d'attente.">
+<meta name="description" content="Scanne tes cartes à collectionner, suis leur cote et repère tes doublons sans rien saisir.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero" id="accueil">
+  <div class="rays" aria-hidden="true"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <nav class="wrap">
+    <a class="logo" href="#accueil">Cardboard Gatherer</a>
+    <a href="#pourquoi">Pourquoi</a>
+    <a href="#demo">Démo</a>
+    <a class="btn small" href="#liste">Liste d'attente</a>
+  </nav>
+  <div class="wrap heroGrid">
+    <div class="pitch">
+      <h1>Scanne tes cartes, suis leur cote</h1>
+      <p>Prends tes cartes en photo. L'app les reconnaît, les range dans ton inventaire et calcule ce qu'elles valent, sans rien saisir.</p>
+      <p class="acts"><a class="btn" href="#liste">Rejoindre la liste d'attente</a><a class="ghost" href="#demo">Voir la démo</a></p>
+    </div>
+    <div class="show">
+      <div id="stage" role="img" aria-label="Trois boosters en 3D qui tournent à tour de rôle : Pokémon, Magic et Yu-Gi-Oh!"><img id="flat" alt="" hidden></div>
+      <div class="picks" role="group" aria-label="Choisir un booster">
+        <button id="pick0" type="button"><b>Pokémon</b><span>11 cartes</span></button>
+        <button id="pick1" type="button"><b>Magic</b><span>15 cartes</span></button>
+        <button id="pick2" type="button"><b>Yu-Gi-Oh!</b><span>9 cartes</span></button>
+        <button id="pause" type="button" aria-label="Mettre la rotation en pause"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="why" id="pourquoi">
+  <div class="wrap">
+    <h2>Ce qui bloque les collectionneurs, et ce que l'app y change</h2>
+    <p class="lead">On a interrogé 7 collectionneurs. Trois problèmes reviennent le plus.</p>
+    <div id="pains"></div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="demoHead">
+      <div><h2>Étale tes cartes, une photo suffit</h2>
+      <p class="lead">Le scan lit plusieurs cartes d'un coup, additionne leur valeur et coche ta checklist.</p></div>
+      <button class="btn dark" id="scan" type="button">Relancer le scan</button>
+    </div>
+    <div class="demoGrid">
+      <div class="mat" id="mat"><i class="beam" aria-hidden="true"></i></div>
+      <div class="inv">
+        <p class="total"><span>Valeur totale</span><b id="total"></b></p>
+        <p class="alert" id="alert">Doublon repéré : tu as déjà Renard-lanterne.</p>
+        <ul id="list"></ul>
+        <div class="check"><p id="prog"></p><div id="slots" aria-hidden="true"></div></div>
+      </div>
+    </div>
+    <p class="note">Cartes, extension et prix inventés pour la démo.</p>
+  </div>
+</section>
+
+<section class="uses">
+  <div class="wrap">
+    <h2>Trois moments où elle te sert</h2>
+    <dl>
+      <div><dt>Ranger</dt><dd><b>Faire l'inventaire de ta collection.</b> Tes classeurs et tes boîtes sont dans ton téléphone, avec la liste des cartes qui te manquent par extension.</dd></div>
+      <div><dt>Vendre</dt><dd><b>Fixer un prix juste.</b> Tu vois la cote au moment de vendre, et une alerte te prévient quand une de tes cartes monte.</dd></div>
+      <div><dt>Vérifier</dt><dd><b>Savoir ce que tu as avant d'acheter.</b> Un coup d'œil à ton stock en boutique ou en bourse, et tu évites la carte que tu as déjà.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="join" id="liste">
+  <div class="wrap">
+    <h2>Sois prévenu à la sortie</h2>
+    <form id="form" novalidate>
+      <label for="mail">Ton adresse e-mail</label>
+      <div class="field"><input id="mail" name="email" type="email" autocomplete="email" placeholder="toi@exemple.fr" required><button class="btn" type="submit">M'inscrire</button></div>
+      <p id="msg" role="status">Un seul message, le jour où l'app est disponible.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <b>Cardboard Gatherer</b>
+  <p>Projet indépendant, sans lien avec The Pokémon Company, Wizards of the Coast ou Konami. Les marques et visuels des boosters appartiennent à leurs propriétaires.</p>
+</div></footer>
+
+<script src="js/textures.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/page.js"></script>
+<script src="js/boosters.js"></script>
+</body>
+</html>
