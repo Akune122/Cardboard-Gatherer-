@@ -5,6 +5,13 @@
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const eur = n => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 
+  const topbar = $('topbar');
+  if (topbar) {
+    const onScroll = () => topbar.classList.toggle('stuck', scrollY > 24);
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+  }
+
   /* Problèmes des collectionneurs et réponse de l'app */
   $('pains').innerHTML = [
     ['Tout noter à la main, ça décourage', "Entre le nom, le numéro et l'extension, chaque carte prend du temps. On commence un tableau, on fait des erreurs, puis on abandonne.", 'Une photo suffit', "L'app reconnaît la carte et l'ajoute à ton inventaire. Tu n'as rien à taper."],
