@@ -7,14 +7,12 @@ const FORM_ENDPOINT = '';
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const eur = n => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 
-  /* Problèmes relevés dans les 7 entretiens */
+  /* Problèmes des collectionneurs et réponse de l'app */
   $('pains').innerHTML = [
-    [5, 'Saisir ses cartes à la main, corriger les erreurs de scan', 'Un scan IA précis', 'Tu photographies, la carte est identifiée. Aucun champ à remplir.'],
-    [3, 'Ne pas connaître la cote et rater des ventes', 'Cotes et alertes en temps réel', 'Tu sais ce que vaut ta carte, et quand son prix bouge.'],
-    [3, 'Confondre doublons, rééditions et illustrations', 'Une alerte doublon et réédition', "L'app te prévient si tu possèdes déjà la carte ou si c'est une autre version."]
-  ].map(([n, pain, fix, txt]) => `<div class="row">
-    <div class="tally"><div class="count" aria-hidden="true">${[...Array(7)].map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div><small>${n} collectionneurs sur 7</small></div>
-    <h3>${pain}</h3><p><b>${fix}</b>${txt}</p></div>`).join('');
+    ['Tout noter à la main, ça décourage', "Entre le nom, le numéro et l'extension, chaque carte prend du temps. On commence un tableau, on fait des erreurs, puis on abandonne.", 'Une photo suffit', "L'app reconnaît la carte et l'ajoute à ton inventaire. Tu n'as rien à taper."],
+    ['On ne sait pas ce que valent ses cartes', "Les prix bougent tout le temps et il faut les chercher carte par carte. Résultat, on vend trop bas ou on rate le bon moment.", 'La cote toujours à jour', "Tu vois la valeur de chaque carte et de toute ta collection, avec une alerte quand un prix bouge."],
+    ["On rachète des cartes qu'on a déjà", "Rééditions, illustrations différentes, classeurs restés à la maison : devant un vendeur, difficile d'être sûr de ce qu'on possède.", 'Une alerte avant le doublon', "L'app te dit si tu as déjà la carte, ou s'il s'agit d'une autre version."]
+  ].map(([pain, why, fix, txt]) => `<div class="row"><h3>${pain}</h3><p>${why}</p><p class="fix"><b>${fix}</b>${txt}</p></div>`).join('');
 
   /* Démo : cartes inventées. n = numéro dans l'extension de 12 cartes */
   const fox = { n: 4, name: 'Renard-lanterne', eur: 12.5, c: '#ff8a3d', art: '<path fill="#fff3d6" d="M14 12l8 10h16l8-10 3 22-19 16-19-16z"/><circle cx="24" cy="31" r="2.5"/><circle cx="36" cy="31" r="2.5"/><path d="M27 41h6l-3 4z"/>' };

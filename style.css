@@ -48,14 +48,11 @@ nav .btn{color:var(--ink)}
 
 /* Problèmes et réponses */
 .why{background:var(--sun);padding-block:clamp(56px,8vw,104px)}
-.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.35fr) minmax(0,1.35fr);gap:12px clamp(24px,4vw,56px);align-items:center;padding-block:30px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:14px clamp(24px,4vw,56px);align-items:center;padding-block:28px;border-top:2px solid var(--ink)}
 .row:first-child{margin-top:44px}
-.count{display:flex;gap:5px}
-.count i{flex:1;max-width:38px;aspect-ratio:63/88;border:2px solid var(--ink);border-radius:4px}
-.count i.on{background:var(--ink)}
-.tally small{display:block;font-size:15px;margin-top:8px;font-weight:600}
-.why h3{font-size:clamp(22px,2.3vw,29px);font-weight:800;line-height:1.1}
-.why .row p b{display:block}
+.why h3{font-size:clamp(23px,2.4vw,31px);font-weight:800;line-height:1.1}
+.fix{background:var(--ink);color:#fff;border-radius:12px;padding:20px 24px}
+.fix b{display:block;color:var(--sun);font-size:19px}
 
 /* Démo */
 .demo{padding-block:clamp(56px,8vw,104px)}
@@ -109,7 +106,7 @@ footer p{max-width:70ch}
   #stage{min-height:400px}
   .demoGrid,.join .wrap{grid-template-columns:minmax(0,1fr)}
   .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .tally{grid-column:1/-1;max-width:290px}
+  .row h3{grid-column:1/-1}
 }
 @media(max-width:600px){
   nav a:not(.logo):not(.btn){display:none}

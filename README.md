@@ -49,7 +49,7 @@ Une étude terrain menée auprès de **7 profils variés** (joueurs compétitifs
 Ce dépôt héberge la **landing page statique** (sans outil de build) de **Cardboard Gatherer** :
 
 - **Hero 3D interactif (`Three.js`)** : carrousel WebGL de trois boosters (*Pokémon*, *Magic*, *Yu-Gi-Oh!*) avec rotation interactive, effet de scan lumineux, adaptation dynamique des couleurs de fond et repli sur image fixe sans WebGL / en mode mouvement réduit.
-- **Synthèse des entretiens terrain** : mise en avant des 3 problèmes majeurs relevés auprès des collectionneurs et des réponses apportées par l'application.
+- **Problèmes des collectionneurs & réponses** : mise en avant des 3 blocages majeurs rencontrés dans la gestion d'une collection (saisie manuelle, suivi de cote, doublons/rééditions) et des réponses apportées par l'application.
 - **Démo interactive de scan multi-cartes** : simulation de balayage sur un tapis de cartes avec calcul en direct de la valeur totale, détection automatique d'un doublon et mise à jour de la checklist d'extension.
 - **Cas d'usage clés** : *Ranger*, *Vendre*, *Vérifier*.
 - **Inscription à la liste d'attente** : formulaire e-mail prêt à être branché à un endpoint externe.
