@@ -70,7 +70,12 @@
   };
 
   document.querySelectorAll('[data-track]').forEach(el => {
-    el.addEventListener('click', () => window.cgTrack?.('cta_click', { target: el.dataset.track }));
+    el.addEventListener('click', () => {
+      window.cgTrack?.('cta_click', { target: el.dataset.track });
+      if (el.getAttribute('href') === '#liste') {
+        setTimeout(() => $('mail')?.focus({ preventScroll: true }), 450);
+      }
+    });
   });
 
   const waitForFirebase = (timeoutMs = 5000) => new Promise(resolve => {
@@ -97,8 +102,8 @@
       const res = await fb.registerEmail(mail.value);
       if (!res.ok) throw new Error(res.reason || 'error');
       msg.textContent = res.duplicate
-        ? "Cette adresse est déjà inscrite sur la liste d'attente."
-        : "C'est noté, on t'écrit à la sortie !";
+        ? "Cette adresse est déjà inscrite pour la bêta-test."
+        : "C'est réservé ! Tu recevras ton lien d'invitation dès l'ouverture de la bêta.";
       e.target.reset();
     } catch (err) {
       console.error('[Cardboard Gatherer] Erreur inscription :', err);

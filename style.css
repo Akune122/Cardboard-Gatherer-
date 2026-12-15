@@ -33,6 +33,7 @@ nav .btn{color:var(--ink)}
 .pitch{position:relative}
 .pitch>p{font-size:19px;max-width:44ch;margin-top:20px}
 .pitch .acts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:30px}
+.pitch .heroNote{font-size:15px;opacity:.88;margin-top:12px;max-width:46ch}
 .ghost{color:#fff;font-weight:700;padding:12px 0;text-underline-offset:5px}
 .show{align-self:stretch;display:flex;flex-direction:column;position:relative}
 #stage{flex:1;min-height:430px;cursor:grab;touch-action:pan-y;display:grid;place-items:center}
@@ -53,6 +54,8 @@ nav .btn{color:var(--ink)}
 .why h3{font-size:clamp(23px,2.4vw,31px);font-weight:800;line-height:1.1}
 .fix{background:var(--ink);color:#fff;border-radius:12px;padding:20px 24px}
 .fix b{display:block;color:var(--sun);font-size:19px}
+.sectionCta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:12px;padding-top:28px;border-top:2px solid var(--ink)}
+.sectionCta p{font-size:18px;max-width:52ch}
 
 /* Démo */
 .demo{padding-block:clamp(56px,8vw,104px)}
@@ -81,6 +84,9 @@ nav .btn{color:var(--ink)}
 #slots i{aspect-ratio:63/88;border-radius:3px;border:2px dashed #8f8b9f}
 #slots i.on{background:var(--g);border:0}
 .note{font-size:15px;color:#57536a;margin-top:16px}
+.demoCta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:28px;padding:24px 28px;border-radius:14px;background:var(--ink);color:#fff}
+.demoCta b{display:block;font-family:Anybody,"Arial Black",sans-serif;font-size:clamp(20px,2.2vw,26px);font-weight:800;line-height:1.15;color:var(--sun)}
+.demoCta p{margin-top:6px;opacity:.92;max-width:50ch}
 
 /* Usages */
 .uses{padding-bottom:clamp(56px,8vw,104px)}
@@ -89,12 +95,15 @@ nav .btn{color:var(--ink)}
 .uses dt{font-size:clamp(46px,7vw,92px);font-stretch:135%;letter-spacing:-.04em;line-height:.95;color:var(--g)}
 .uses dd{margin:0;font-size:18px;max-width:50ch}.uses dd b{display:block}
 
-/* Liste d'attente */
+/* Liste d'attente / Bêta */
 .join{background:var(--g);color:#fff;padding-block:clamp(60px,9vw,120px)}
 .join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.joinCopy p{margin-top:16px;font-size:18px;max-width:44ch;opacity:.92}
 .join label{font-weight:600}
 .field{display:flex;gap:10px;margin:8px 0 12px}
 .field input{flex:1;min-height:52px;border:0;border-radius:10px;padding:0 16px;font:inherit;background:#fff;color:var(--ink)}
+.rgpd{margin-top:16px;padding-top:14px;border-top:1px solid rgb(255 255 255/.24);font-size:13.5px;line-height:1.48;opacity:.88}
+.rgpd a,footer a{color:inherit;text-underline-offset:3px}
 footer{background:var(--ink);color:#fff;padding-block:30px;font-size:15px}
 footer .wrap{display:flex;gap:12px 40px;justify-content:space-between;flex-wrap:wrap}
 footer p{max-width:70ch}

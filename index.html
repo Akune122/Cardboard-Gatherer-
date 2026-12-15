@@ -6,7 +6,7 @@
 <title>Cardboard Gatherer</title>
 <meta name="claude:search" content="Landing page en français d'une application mobile qui scanne les cartes à collectionner, suit leur cote et repère les doublons. Trois boosters en 3D tournent et se relaient dans le haut de page, dont la couleur change avec chacun. On y trouve une démo de scan à relancer et une liste d'attente.">
 <meta name="description" content="Scanne tes cartes à collectionner, suis leur cote et repère tes doublons sans rien saisir.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -17,13 +17,14 @@
     <a class="logo" href="#accueil">Cardboard Gatherer</a>
     <a href="#pourquoi">Pourquoi</a>
     <a href="#demo">Démo</a>
-    <a class="btn small" href="#liste" data-track="nav_waitlist">Liste d'attente</a>
+    <a class="btn small" href="#liste" data-track="nav_beta">Rejoindre la bêta</a>
   </nav>
   <div class="wrap heroGrid">
     <div class="pitch">
       <h1>Scanne tes cartes, suis leur cote</h1>
       <p>Prends tes cartes en photo. L'app les reconnaît, les range dans ton inventaire et calcule ce qu'elles valent, sans rien saisir.</p>
-      <p class="acts"><a class="btn" href="#liste" data-track="hero_waitlist">Rejoindre la liste d'attente</a><a class="ghost" href="#demo" data-track="hero_demo">Voir la démo</a></p>
+      <p class="acts"><a class="btn" href="#liste" data-track="hero_beta">Devenir bêta-testeur</a><a class="ghost" href="#demo" data-track="hero_demo">Voir la démo</a></p>
+      <p class="heroNote">Accès gratuit en avant-première — lien d'invitation envoyé dès l'ouverture de la bêta.</p>
     </div>
     <div class="show">
       <div id="stage" role="img" aria-label="Trois boosters en 3D qui tournent à tour de rôle : Pokémon, Magic et Yu-Gi-Oh!"><img id="flat" alt="" hidden></div>
@@ -43,6 +44,10 @@
     <h2>Ce qui bloque les collectionneurs, et ce que l'app y change</h2>
     <p class="lead">Plus une collection grandit, plus elle devient dure à suivre. On ne sait plus exactement ce qu'on a, ni ce que ça vaut, et on finit par perdre du temps et de l'argent.</p>
     <div id="pains"></div>
+    <div class="sectionCta">
+      <p><b>Envie de tester la solution sur ta propre collection ?</b> Rejoins les premiers bêta-testeurs.</p>
+      <a class="btn dark" href="#liste" data-track="why_beta">Rejoindre la bêta</a>
+    </div>
   </div>
 </section>
 
@@ -63,6 +68,13 @@
       </div>
     </div>
     <p class="note">Cartes, extension et prix inventés pour la démo.</p>
+    <div class="demoCta">
+      <div>
+        <b>Tu veux tester le scan sur tes vraies cartes ?</b>
+        <p>Inscris-toi pour recevoir ton lien d'invitation dès l'ouverture de la bêta-test.</p>
+      </div>
+      <a class="btn" href="#liste" data-track="demo_beta">Demander mon accès bêta</a>
+    </div>
   </div>
 </section>
 
@@ -79,11 +91,15 @@
 
 <section class="join" id="liste">
   <div class="wrap">
-    <h2>Sois prévenu à la sortie</h2>
+    <div class="joinCopy">
+      <h2>Sois parmi les premiers à tester la bêta</h2>
+      <p>L'application est en cours de préparation. Laisse ton e-mail : tu recevras ton lien d'invitation personnel dès l'ouverture de la bêta-test.</p>
+    </div>
     <form id="form" novalidate>
       <label for="mail">Ton adresse e-mail</label>
-      <div class="field"><input id="mail" name="email" type="email" autocomplete="email" placeholder="toi@exemple.fr" required><button class="btn" type="submit">M'inscrire</button></div>
-      <p id="msg" role="status">Un seul message, le jour où l'app est disponible.</p>
+      <div class="field"><input id="mail" name="email" type="email" autocomplete="email" placeholder="toi@exemple.fr" required><button class="btn" type="submit">Réserver mon accès bêta</button></div>
+      <p id="msg" role="status">Aucun spam : un seul e-mail avec ton lien d'invitation dès que la bêta ouvre.</p>
+      <p class="rgpd"><strong>Données &amp; RGPD :</strong> Projet étudiant (<em>Start-up &amp; IT</em>). Ton adresse e-mail sert uniquement à t'envoyer le lien d'invitation à la bêta-test et n'est ni revendue ni partagée. Les données sont hébergées en Europe via Google Firebase (Firestore). Pour demander la suppression de ton adresse à tout moment, écris à <a href="mailto:loic.zaercher@estiam.com">loic.zaercher@estiam.com</a>.</p>
     </form>
   </div>
 </section>
@@ -91,12 +107,12 @@
 
 <footer><div class="wrap">
   <b>Cardboard Gatherer</b>
-  <p>Projet indépendant, sans lien avec The Pokémon Company, Wizards of the Coast ou Konami. Les marques et visuels des boosters appartiennent à leurs propriétaires.</p>
+  <p>Projet étudiant indépendant, sans lien avec The Pokémon Company, Wizards of the Coast ou Konami. Les marques et visuels des boosters appartiennent à leurs propriétaires. Données collectées (e-mail bêta et statistiques anonymes de visite) hébergées en Europe via Google Firebase — contact RGPD : <a href="mailto:loic.zaercher@estiam.com">loic.zaercher@estiam.com</a>.</p>
 </div></footer>
 
 <script src="js/textures.js"></script>
 <script src="js/three.min.js"></script>
-<script src="js/page.js?v=2"></script>
+<script src="js/page.js?v=3"></script>
 <script src="js/boosters.js?v=2"></script>
 <script type="module" src="js/firebase.js?v=2"></script>
 </body>
