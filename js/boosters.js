@@ -24,7 +24,10 @@
     $('pause').querySelector('path').setAttribute('d', p ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z');
   };
   mark(0); setPause(paused);
-  PACKS.forEach((_, i) => $('pick' + i).onclick = () => go(i));
+  PACKS.forEach((_, i) => $('pick' + i).onclick = () => {
+    go(i);
+    window.cgTrack?.('booster_select', { booster: PACKS[i].key });
+  });
   $('pause').onclick = () => setPause(!paused);
 
   try { start(); } catch (e) { // pas de WebGL : image fixe

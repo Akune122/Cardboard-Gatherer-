@@ -17,13 +17,13 @@
     <a class="logo" href="#accueil">Cardboard Gatherer</a>
     <a href="#pourquoi">Pourquoi</a>
     <a href="#demo">Démo</a>
-    <a class="btn small" href="#liste">Liste d'attente</a>
+    <a class="btn small" href="#liste" data-track="nav_waitlist">Liste d'attente</a>
   </nav>
   <div class="wrap heroGrid">
     <div class="pitch">
       <h1>Scanne tes cartes, suis leur cote</h1>
       <p>Prends tes cartes en photo. L'app les reconnaît, les range dans ton inventaire et calcule ce qu'elles valent, sans rien saisir.</p>
-      <p class="acts"><a class="btn" href="#liste">Rejoindre la liste d'attente</a><a class="ghost" href="#demo">Voir la démo</a></p>
+      <p class="acts"><a class="btn" href="#liste" data-track="hero_waitlist">Rejoindre la liste d'attente</a><a class="ghost" href="#demo" data-track="hero_demo">Voir la démo</a></p>
     </div>
     <div class="show">
       <div id="stage" role="img" aria-label="Trois boosters en 3D qui tournent à tour de rôle : Pokémon, Magic et Yu-Gi-Oh!"><img id="flat" alt="" hidden></div>
@@ -98,5 +98,6 @@
 <script src="js/three.min.js"></script>
 <script src="js/page.js"></script>
 <script src="js/boosters.js"></script>
+<script type="module" src="js/firebase.js"></script>
 </body>
 </html>

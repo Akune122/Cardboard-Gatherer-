@@ -53,6 +53,7 @@ const FORM_ENDPOINT = '';
   show(new Set(cards.keys()));
 
   $('scan').onclick = () => {
+    window.cgTrack?.('scan_demo_click');
     if (calm) return show(new Set(cards.keys()));
     const btn = $('scan'), mat = $('mat'), beam = mat.querySelector('.beam'), w = mat.clientWidth, T = 2600;
     const seen = new Set(), t0 = performance.now();
@@ -70,16 +71,42 @@ const FORM_ENDPOINT = '';
     requestAnimationFrame(step);
   };
 
+  document.querySelectorAll('[data-track]').forEach(el => {
+    el.addEventListener('click', () => window.cgTrack?.('cta_click', { target: el.dataset.track }));
+  });
+
   $('form').onsubmit = async e => {
     e.preventDefault();
-    const mail = $('mail'), msg = $('msg');
+    const mail = $('mail'), msg = $('msg'), submit = e.target.querySelector('button[type="submit"]');
     if (!mail.checkValidity()) { msg.textContent = 'Vérifie ton adresse, par exemple toi@exemple.fr.'; mail.focus(); return; }
+
+    const fb = window.cgFirebase;
+    if (fb && fb.isConfigured) {
+      submit.disabled = true;
+      msg.textContent = 'Envoi en cours…';
+      try {
+        const res = await fb.registerEmail(mail.value);
+        if (!res.ok) throw new Error(res.reason || 'error');
+        msg.textContent = res.duplicate
+          ? "Cette adresse est déjà inscrite sur la liste d'attente."
+          : "C'est noté, on t'écrit à la sortie !";
+        e.target.reset();
+      } catch {
+        msg.textContent = "L'envoi a échoué. Réessaie dans un instant.";
+      } finally {
+        submit.disabled = false;
+      }
+      return;
+    }
+
     if (!FORM_ENDPOINT) { msg.textContent = "Les inscriptions ne sont pas encore ouvertes : ton adresse n'a pas été enregistrée."; return; }
+    submit.disabled = true;
     msg.textContent = 'Envoi en cours…';
     try {
       const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(e.target) });
       if (!r.ok) throw 0;
       msg.textContent = "C'est noté, on t'écrit à la sortie."; e.target.reset();
     } catch { msg.textContent = "L'envoi a échoué. Réessaie dans un instant."; }
+    finally { submit.disabled = false; }
   };
 }

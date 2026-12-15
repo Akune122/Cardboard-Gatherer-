@@ -52,7 +52,7 @@ Ce dépôt héberge la **landing page statique** (sans outil de build) de **Card
 - **Problèmes des collectionneurs & réponses** : mise en avant des 3 blocages majeurs rencontrés dans la gestion d'une collection (saisie manuelle, suivi de cote, doublons/rééditions) et des réponses apportées par l'application.
 - **Démo interactive de scan multi-cartes** : simulation de balayage sur un tapis de cartes avec calcul en direct de la valeur totale, détection automatique d'un doublon et mise à jour de la checklist d'extension.
 - **Cas d'usage clés** : *Ranger*, *Vendre*, *Vérifier*.
-- **Inscription à la liste d'attente** : formulaire e-mail prêt à être branché à un endpoint externe.
+- **Inscription à la liste d'attente & suivi d'audience (`Firebase`)** : enregistrement des e-mails dans Firestore, suivi des visites par source UTM et suivi des interactions (démo de scan, boosters cliqués, CTA) via Firebase Analytics.
 
 ---
 
@@ -68,6 +68,7 @@ Ce dépôt héberge la **landing page statique** (sans outil de build) de **Card
 │   └── figtree.woff2   # Police de texte (Figtree)
 ├── js/
 │   ├── boosters.js     # Scène 3D WebGL des boosters (durée, couleurs, interactions)
+│   ├── firebase.js     # Firebase (Firestore : waitlist & visits + Analytics + UTM)
 │   ├── textures.js     # Textures embarquées des boosters
 │   ├── page.js         # Données terrain, démo du scan et logique du formulaire
 │   └── three.min.js    # Bibliothèque Three.js r160
@@ -90,8 +91,16 @@ cd Cardboard-Gatherer-
 
 Ouvrez ensuite directement `index.html` dans votre navigateur (ou utilisez un serveur statique local).
 
-### Configuration du formulaire de liste d'attente
-Dans `js/page.js`, renseignez la constante `FORM_ENDPOINT` (par exemple une URL Formspree) pour enregistrer les inscriptions. Tant que la valeur reste vide, la page informe l'utilisateur que les inscriptions ne sont pas encore ouvertes.
+### Configuration Firebase (liste d'attente & statistiques)
+1. Créez un projet gratuit (plan **Spark**) sur [console.firebase.google.com](https://console.firebase.google.com) en activant **Google Analytics**.
+2. Ajoutez une **application Web** (`</>`) puis copiez l'objet `firebaseConfig` dans `FIREBASE_CONFIG` en haut de `js/firebase.js`.
+3. Activez **Firestore Database** (en mode production, région `eur3` ou `europe-west1`) puis collez les règles de sécurité (création autorisée uniquement sur `waitlist` et `visits`, lecture publique bloquée).
+4. Partagez la landing page avec des paramètres UTM pour mesurer chaque canal, par exemple :
+   - `https://akune122.github.io/Cardboard-Gatherer-/?utm_source=discord`
+   - `https://akune122.github.io/Cardboard-Gatherer-/?utm_source=reddit`
+   - `https://akune122.github.io/Cardboard-Gatherer-/?utm_source=linkedin`
+
+*(Un repli Formspree reste disponible via `FORM_ENDPOINT` dans `js/page.js` si Firebase n'est pas configuré.)*
 
 ---
 
