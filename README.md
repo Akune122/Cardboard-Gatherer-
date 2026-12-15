@@ -100,8 +100,6 @@ Ouvrez ensuite directement `index.html` dans votre navigateur (ou utilisez un se
    - `https://akune122.github.io/Cardboard-Gatherer-/?utm_source=reddit`
    - `https://akune122.github.io/Cardboard-Gatherer-/?utm_source=linkedin`
 
-*(Un repli Formspree reste disponible via `FORM_ENDPOINT` dans `js/page.js` si Firebase n'est pas configuré.)*
-
 ---
 
 ## Déploiement GitHub Pages

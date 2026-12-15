@@ -1,6 +1,4 @@
 // Contenu et interactions de la page (hors 3D).
-// Adresse qui reçoit les inscriptions (ex. Formspree). Vide = rien n'est envoyé, et la page le dit.
-const FORM_ENDPOINT = '';
 
 {
   const $ = id => document.getElementById(id);
@@ -75,38 +73,38 @@ const FORM_ENDPOINT = '';
     el.addEventListener('click', () => window.cgTrack?.('cta_click', { target: el.dataset.track }));
   });
 
+  const waitForFirebase = (timeoutMs = 5000) => new Promise(resolve => {
+    if (window.cgFirebase) return resolve(window.cgFirebase);
+    const t0 = Date.now();
+    const timer = setInterval(() => {
+      if (window.cgFirebase || Date.now() - t0 >= timeoutMs) {
+        clearInterval(timer);
+        resolve(window.cgFirebase || null);
+      }
+    }, 100);
+  });
+
   $('form').onsubmit = async e => {
     e.preventDefault();
     const mail = $('mail'), msg = $('msg'), submit = e.target.querySelector('button[type="submit"]');
     if (!mail.checkValidity()) { msg.textContent = 'Vérifie ton adresse, par exemple toi@exemple.fr.'; mail.focus(); return; }
 
-    const fb = window.cgFirebase;
-    if (fb && fb.isConfigured) {
-      submit.disabled = true;
-      msg.textContent = 'Envoi en cours…';
-      try {
-        const res = await fb.registerEmail(mail.value);
-        if (!res.ok) throw new Error(res.reason || 'error');
-        msg.textContent = res.duplicate
-          ? "Cette adresse est déjà inscrite sur la liste d'attente."
-          : "C'est noté, on t'écrit à la sortie !";
-        e.target.reset();
-      } catch {
-        msg.textContent = "L'envoi a échoué. Réessaie dans un instant.";
-      } finally {
-        submit.disabled = false;
-      }
-      return;
-    }
-
-    if (!FORM_ENDPOINT) { msg.textContent = "Les inscriptions ne sont pas encore ouvertes : ton adresse n'a pas été enregistrée."; return; }
     submit.disabled = true;
     msg.textContent = 'Envoi en cours…';
     try {
-      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(e.target) });
-      if (!r.ok) throw 0;
-      msg.textContent = "C'est noté, on t'écrit à la sortie."; e.target.reset();
-    } catch { msg.textContent = "L'envoi a échoué. Réessaie dans un instant."; }
-    finally { submit.disabled = false; }
+      const fb = await waitForFirebase();
+      if (!fb || !fb.isConfigured) throw new Error('firebase_unavailable');
+      const res = await fb.registerEmail(mail.value);
+      if (!res.ok) throw new Error(res.reason || 'error');
+      msg.textContent = res.duplicate
+        ? "Cette adresse est déjà inscrite sur la liste d'attente."
+        : "C'est noté, on t'écrit à la sortie !";
+      e.target.reset();
+    } catch (err) {
+      console.error('[Cardboard Gatherer] Erreur inscription :', err);
+      msg.textContent = "L'envoi a échoué. Réessaie dans un instant.";
+    } finally {
+      submit.disabled = false;
+    }
   };
 }
