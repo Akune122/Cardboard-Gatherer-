@@ -1,18 +1,18 @@
 // Intégration Firebase (Firestore + Analytics) pour Cardboard Gatherer.
 // Remplace les valeurs ci-dessous par la configuration de ton application Web Firebase
 // (Console Firebase -> Paramètres du projet -> Vos applications -> Config).
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import { getAnalytics, isSupported, logEvent } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js';
-import { addDoc, collection, getFirestore, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import { getAnalytics, isSupported, logEvent } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js';
+import { addDoc, collection, getFirestore, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 
 const FIREBASE_CONFIG = {
-  apiKey: 'A_REMPLACER',
-  authDomain: 'A_REMPLACER',
-  projectId: 'A_REMPLACER',
-  storageBucket: 'A_REMPLACER',
-  messagingSenderId: 'A_REMPLACER',
-  appId: 'A_REMPLACER',
-  measurementId: 'A_REMPLACER'
+  apiKey: 'AIzaSyBv_1WxUH8EEKxrAR3oXC3Dyc2kfL-5XEA',
+  authDomain: 'cardboard-gatherer.firebaseapp.com',
+  projectId: 'cardboard-gatherer',
+  storageBucket: 'cardboard-gatherer.firebasestorage.app',
+  messagingSenderId: '628654150474',
+  appId: '1:628654150474:web:5cf8f3211819d94169a7b3',
+  measurementId: 'G-L1J7L9VB1V'
 };
 
 const isConfigured = Boolean(
